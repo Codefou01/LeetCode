@@ -1,0 +1,100 @@
+// Java Code : 
+
+
+class Solution {
+    public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+        if(image[sr][sc] == color) return image;
+
+        int n = image.length;
+        int m = image[0].length;
+
+        Queue<int[]> q = new LinkedList<>();
+        q.offer(new int[]{sr,sc});
+        
+        int oldColor = image[sr][sc];
+        
+        while(!q.isEmpty()){
+            int[] curr = q.poll();
+            int i = curr[0];
+            int j = curr[1];
+            image[i][j] = color;
+
+            if(i-1 >= 0 && image[i-1][j] == oldColor) q.offer(new int[]{i-1,j}); 
+            if(j+1 < m  && image[i][j+1] == oldColor) q.offer(new int[]{i,j+1}); 
+            if(j-1 >= 0 && image[i][j-1] == oldColor) q.offer(new int[]{i,j-1}); 
+            if(i+1 < n  && image[i+1][j] == oldColor) q.offer(new int[]{i+1,j}); 
+        } 
+      
+       return image;
+    }
+}
+
+
+
+// class Solution {
+//     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+//         if (image[sr][sc] == color) return image;
+
+//         int n = image.length;
+//         int m = image[0].length;
+//         int oldColor = image[sr][sc];  // original color
+
+//         Queue<int[]> q = new LinkedList<>();
+//         q.offer(new int[]{sr, sc});
+
+//         int[][] dirs = {{-1,0}, {0,1}, {1,0}, {0,-1}};
+
+//         while (!q.isEmpty()) {
+//             int[] curr = q.poll();
+//             int i = curr[0], j = curr[1];
+//             image[i][j] = color;
+
+//             for (int[] d : dirs) {
+//                 int ni = i + d[0];
+//                 int nj = j + d[1];
+
+//                 if (ni >= 0 && ni < n && nj >= 0 && nj < m && image[ni][nj] == oldColor) {
+//                     q.offer(new int[]{ni, nj});
+//                 }
+//             }
+//         }
+//         return image;
+//     }
+// }
+
+
+
+
+
+// C++ Code : 
+
+class Solution {
+public:
+    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {
+        if (image[sr][sc] == color) return image;
+
+        int n = image.size();
+        int m = image[0].size();
+        int oldColor = image[sr][sc];
+
+        queue<pair<int,int>> q;
+        q.push({sr, sc});
+
+        vector<pair<int,int>> directions = {{-1,0}, {0,1}, {1,0}, {0,-1}};
+
+        while (!q.empty()) {
+            auto [i, j] = q.front();
+            q.pop();
+
+            image[i][j] = color;
+
+            for (auto [dx, dy] : directions) {
+                int ni = i + dx, nj = j + dy;
+                if (ni >= 0 && ni < n && nj >= 0 && nj < m && image[ni][nj] == oldColor) {
+                    q.push({ni, nj});
+                }
+            }
+        }
+        return image;
+    }
+};
