@@ -1,0 +1,54 @@
+// Java Code : 
+
+
+class Solution {
+    
+    public void dfs(int i, int j, int[][] image,int newcolor, int oldcolor){
+        if(i<0 || i>=image.length || j<0 || j>=image[0].length || image[i][j] == newcolor) return;
+
+        if(image[i][j] == oldcolor){
+            image[i][j] = newcolor;
+            dfs(i-1, j, image, newcolor, oldcolor);
+            dfs(i, j+1, image, newcolor, oldcolor);
+            dfs(i+1, j, image, newcolor, oldcolor);
+            dfs(i, j-1, image, newcolor, oldcolor);
+        }
+    }
+
+    public int[][] floodFill(int[][] image, int sr, int sc, int newcolor) {
+          int oldcolor = image[sr][sc];
+          
+          if(oldcolor != newcolor) dfs(sr, sc, image, newcolor, oldcolor);
+
+          return image;
+    }
+}
+
+
+
+// C++ Code : 
+
+class Solution {
+public:
+    void dfs(int i, int j, vector<vector<int>>& image, int newColor, int oldColor) {
+     
+        if (i < 0 || i >= image.size() || j < 0 || j >= image[0].size() || image[i][j] == newColor) return;
+
+        if (image[i][j] == oldColor) {
+            image[i][j] = newColor;
+
+            dfs(i - 1, j, image, newColor, oldColor);
+            dfs(i, j + 1, image, newColor, oldColor);
+            dfs(i + 1, j, image, newColor, oldColor);
+            dfs(i, j - 1, image, newColor, oldColor);
+        }
+    }
+
+    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int newColor) {
+        int oldColor = image[sr][sc];
+        if (oldColor != newColor) {
+            dfs(sr, sc, image, newColor, oldColor);
+        }
+        return image;
+    }
+};
